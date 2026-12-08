@@ -1,0 +1,25 @@
+services:
+  control:
+    build: .
+    container_name: control
+    hostname: control
+    command: sleep infinity
+    volumes:
+      - ./ansiblework:/ansiblework
+
+  lb01:
+    build: .
+    container_name: lb01
+    hostname: lb01
+    ports:
+      - "8080:80"
+
+  app01:
+    build: .
+    container_name: app01
+    hostname: app01
+
+  app02:
+    build: .
+    container_name: app02
+    hostname: app02

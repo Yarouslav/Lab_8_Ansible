@@ -1,0 +1,35 @@
+---
+- hosts: webserver
+  become: true
+
+  vars:
+    server_number: "{{ 1 if inventory_hostname == 'app01' else 2 }}"
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+        update_cache: true
+
+    - name: Create web page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        mode: '0644'
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Server {{ server_number }}</title>
+          </head>
+          <body>
+              <h1>Hello from Server {{ server_number }}!</h1>
+              <p>Ansible Laboratory - Protsiuk IK-41</p>
+          </body>
+          </html>
+
+    - name: Start Apache
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
